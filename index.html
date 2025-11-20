@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Choosing Health Services in Thailand</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Google Fonts link removed as we are using a system font -->
+    <style>
+        :root {
+            --text-color: #073B4C;
+            --heading-color: #118AB2;
+            --accent-1: #FF6B6B;
+            --accent-2: #FFD166;
+            --accent-3: #06D6A0;
+            --accent-4: #118AB2;
+            --bg-light: #F8F9FA;
+            --card-bg: #FFFFFF;
+        }
+        body {
+            font-family: 'Times New Roman', Times, serif;
+            background-color: var(--bg-light);
+            color: var(--text-color);
+        }
+        h1, h2, h3, h4 {
+            color: var(--heading-color);
+            font-weight: 700;
+        }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 48rem;
+            margin-left: auto;
+            margin-right: auto;
+            height: 24rem;
+            max-height: 24rem;
+        }
+        @media (max-width: 768px) {
+            .chart-container {
+                height: 20rem;
+                max-height: 20rem;
+            }
+        }
+        .pyramid-level {
+            margin: 0.5rem auto;
+            padding: 1rem;
+            text-align: center;
+            border-radius: 0.5rem;
+            color: white;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+        }
+        .flow-step {
+            border: 2px solid var(--heading-color);
+            border-radius: 0.5rem;
+            padding: 1rem;
+            text-align: center;
+            flex-grow: 1;
+            margin: 0.5rem;
+            background-color: var(--card-bg);
+        }
+        .flow-arrow {
+            font-size: 2rem;
+            color: var(--heading-color);
+            align-self: center;
+            margin: 0 0.5rem;
+        }
+        .stat-card {
+            background-color: var(--card-bg);
+            border-radius: 0.5rem;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            padding: 1.5rem;
+        }
+        .tip-list li {
+            position: relative;
+            padding-left: 2rem;
+            margin-bottom: 0.75rem;
+        }
+        .tip-list li::before {
+            content: '✔';
+            position: absolute;
+            left: 0;
+            top: 0;
+            color: var(--accent-3);
+            font-weight: 700;
+        }
+    </style>
+</head>
+<body class="bg-gray-100">
+
+    <main class="container mx-auto p-4 md:p-8 max-w-7xl">
+
+        <header class="text-center mb-12">
+            <h1 class="text-4xl md:text-5xl font-bold mb-4">Choosing Health Services in Thailand</h1>
+            <p class="text-xl text-gray-700 max-w-3xl mx-auto">A visual guide to understanding the Thai healthcare system and making informed decisions.</p>
+        </header>
+
+        <section class="mb-12">
+            <div class="stat-card text-center p-8" style="background-color: var(--accent-1); color: white;">
+                <h2 class="text-2xl font-bold mb-2 text-white">The Core Problem: Inefficiency</h2>
+                <p class="text-lg">
+                    When citizens lack understanding of the healthcare system, they often bypass local clinics for large hospitals. This leads to overcrowding, long wait times, and reduced efficiency for everyone.
+                </p>
+            </div>
+        </section>
+        
+        <section class="mb-12">
+            <h2 class="text-3xl font-bold text-center mb-8">Four Pillars of Health Management</h2>
+            <p class="text-lg text-center text-gray-700 max-w-3xl mx-auto mb-8">
+                The Ministry of Public Health's mission is balanced across four key operational aspects, each vital for a healthy population.
+            </p>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div class="stat-card text-center" style="border-top: 4px solid var(--accent-3);">
+                    <h3 class="text-2xl font-bold mb-3">1. Health Promotion</h3>
+                    <p>Proactive services like nutrition education, family planning, and school health to build a foundation of wellness.</p>
+                </div>
+                <div class="stat-card text-center" style="border-top: 4px solid var(--accent-2);">
+                    <h3 class="text-2xl font-bold mb-3">2. Disease Prevention</h3>
+                    <p>Defensive measures including immunization, environmental sanitation, clean water access, and occupational health.</p>
+                </div>
+                <div class="stat-card text-center" style="border-top: 4px solid var(--accent-1);">
+                    <h3 class="text-2xl font-bold mb-3">3. Treatment</h3>
+                    <p>Reactive care to diagnose, cure, and provide relief from illness, while also working to prevent complications or disabilities.</p>
+                </div>
+                <div class="stat-card text-center" style="border-top: 4px solid var(--accent-4);">
+                    <h3 class="text-2xl font-bold mb-3">4. Rehabilitation</h3>
+                    <p>Restorative services such as physical therapy and social welfare to help patients recover physical and mental efficiency.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="mb-12">
+            <h2 class="text-3xl font-bold text-center mb-8">The Hierarchy of Health Services</h2>
+            <p class="text-lg text-center text-gray-700 max-w-3xl mx-auto mb-8">
+                The Thai public health system is organized in a "referral pyramid." You should always start at the most basic level appropriate for your condition.
+            </p>
+            <div class="stat-card">
+                <div class="w-full p-4 flex flex-col items-center">
+                    <div class="pyramid-level" style="background-color: var(--accent-1); width: 40%;">
+                        <h3 class="text-xl font-bold">Level 3: Tertiary Care</h3>
+                        <p>Specialists, University Hospitals (e.g., Siriraj)</p>
+                        <p class="text-sm opacity-90">For complex, specialized treatment.</p>
+                    </div>
+                    <div class="pyramid-level" style="background-color: var(--accent-2); width: 60%; color: var(--text-color);">
+                        <h3 class="text-xl font-bold">Level 2: Secondary Care</h3>
+                        <p>Community & General Hospitals</p>
+                        <p class="text-sm opacity-90">For standard illnesses requiring inpatient/outpatient care.</p>
+                    </div>
+                    <div class="pyramid-level" style="background-color: var(--accent-3); width: 80%; color: var(--text-color);">
+                        <h3 class="text-xl font-bold">Level 1: Primary Care</h3>
+                        <p>Health Centers, Health Promoting Hospitals</p>
+                        <p class="text-sm opacity-90">For basic treatment, screening, and health promotion.</p>
+                    </div>
+                     <div class="pyramid-level" style="background-color: var(--accent-4); width: 100%;">
+                        <h3 class="text-xl font-bold">Basic Public Health</h3>
+                        <p>Village Volunteers</p>
+                        <p class="text-sm opacity-90">For education, prevention, and basic coordination.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="mb-12">
+            <h2 class="text-3xl font-bold text-center mb-8">Comparing Hospital Capacity by Type</h2>
+            <p class="text-lg text-center text-gray-700 max-w-3xl mx-auto mb-8">
+                A key difference between service levels is capacity, often measured in beds. Higher-level hospitals have more specialists and resources for complex cases.
+            </p>
+            <div class="stat-card">
+                <div class="chart-container">
+                    <canvas id="hospitalCapacityChart"></canvas>
+                </div>
+            </div>
+        </section>
+        
+        <section class="mb-12">
+            <h2 class="text-3xl font-bold text-center mb-8">Understanding Your Health Scheme</h2>
+            <p class="text-lg text-center text-gray-700 max-w-3xl mx-auto mb-8">
+                Your access to services is also defined by your health security scheme. These are the main programs available to Thai citizens.
+            </p>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div class="stat-card flex flex-col">
+                    <h3 class="text-2xl font-bold mb-3" style="color: var(--accent-4);">Govt. Officer Welfare</h3>
+                    <p class="flex-grow">Covers civil servants, retirees, and their immediate family (parents, spouse, up to 3 children). Provides comprehensive medical/surgery cover at public hospitals.</p>
+                </div>
+                <div class="stat-card flex flex-col">
+                    <h3 class="text-2xl font-bold mb-3" style="color: var(--accent-3);">Universal Coverage</h3>
+                    <p class="flex-grow">Known as the "Gold Card" or "30-Baht Scheme." Covers all Thai citizens *not* eligible for other schemes. Requires registration with a local primary care unit.</p>
+                </div>
+                <div class="stat-card flex flex-col">
+                    <h3 class="text-2xl font-bold mb-3" style="color: var(--accent-2); color: var(--text-color);">Social Security</h3>
+                    <p class="flex-grow">Mandatory for employees. Funded by a 5% wage deduction (plus govt. contribution). Covers injury, illness, maternity, unemployment, and pension.</p>
+                </div>
+                <div class="stat-card flex flex-col">
+                    <h3 class="text-2xl font-bold mb-3" style="color: var(--accent-1);">Private Insurance</h3>
+                    <p class="flex-grow">Optional, for higher-income individuals. A legal contract that is risk-based and may exclude pre-existing conditions. Not a government-supported scheme.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="mb-12">
+            <h2 class="text-3xl font-bold text-center mb-8">How to Choose Your Service: A 5-Step Process</h2>
+            <p class="text-lg text-center text-gray-700 max-w-3xl mx-auto mb-8">
+                Make an informed choice by following this simple process instead of defaulting to the largest hospital.
+            </p>
+            <div class="stat-card p-6">
+                <div class="flex flex-col md:flex-row justify-center items-stretch flex-wrap">
+                    <div class="flow-step">
+                        <strong class="text-lg">1. Assess Condition</strong>
+                        <p class="text-sm">Is this an emergency? Do I need prevention, basic treatment, or a specialist?</p>
+                    </div>
+                    
+                    <div class="flow-arrow md:hidden text-center">&darr;</div>
+                    <div class="flow-arrow hidden md:block">&rarr;</div>
+                    
+                    <div class="flow-step">
+                        <strong class="text-lg">2. Assess Provider</strong>
+                        <p class="text-sm">Is this provider's level (1, 2, or 3) appropriate for my condition?</p>
+                    </div>
+                    
+                    <div class="flow-arrow md:hidden text-center">&darr;</div>
+                    <div class="flow-arrow hidden md:block">&rarr;</div>
+                    
+                    <div class="flow-step">
+                        <strong class="text-lg">3. Consider Logistics</strong>
+                        <p class="text-sm">What is the cost, travel time, and potential traffic or wait time?</p>
+                    </div>
+                    
+                    <div class="flow-arrow md:hidden text-center">&darr;</div>
+                    <div class="flow-arrow hidden md:block">&rarr;</div>
+                    
+                    <div class="flow-step">
+                        <strong class="text-lg">4. Check Coverage</strong>
+                        <p class="text-sm">Am I using my Universal, Social Security, or other scheme? Is this hospital covered?</p>
+                    </div>
+                    
+                    <div class="flow-arrow md:hidden text-center">&darr;</div>
+                    <div class="flow-arrow hidden md:block">&rarr;</div>
+                    
+                    <div class="flow-step">
+                        <strong class="text-lg">5. Choose & Refer</strong>
+                        <p class="text-sm">Select the right provider. If they can't handle it, they will refer you up the pyramid.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="mb-12">
+            <h2 class="text-3xl font-bold text-center mb-8">10 Tips to Keep the Doctor Away</h2>
+             <p class="text-lg text-center text-gray-700 max-w-3xl mx-auto mb-8">
+                Prevention is the best strategy. Simple lifestyle choices can significantly improve your health and reduce the need for services.
+            </p>
+            <div class="stat-card">
+                <ol class="tip-list list-outside text-lg space-y-3">
+                    <li><strong>Eat right:</strong> Focus on clean, well-cooked food from all 5 groups.</li>
+                    <li><strong>Exercise regularly:</strong> Maintain physical activity appropriate for your age.</li>
+                    <li><strong>Keep clean:</strong> Practice good personal hygiene (showering, brushing teeth).</li>
+                    <li><strong>Get enough sleep:</strong> Aim for 6-8 hours per night.</li>
+                    <li><strong>Organize your place:</strong> Ensure your living space is clean and well-ventilated.</li>
+                    <li><strong>Stay happy:</strong> Practice positive thinking and find ways to forgive.</li>
+                    <li><strong>Build family relationships:</strong> Maintain strong, supportive social bonds.</li>
+                    <li><strong>Find time to relax:</strong> Actively relieve stress from work and life.</li>
+                    <li><strong>Avoid bad drinks & drugs:</strong> Steer clear of alcohol, cigarettes, and narcotics.</li>
+                    <li><strong>Don't be promiscuous:</strong> Protect yourself from sexually transmitted diseases.</li>
+                </ol>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="text-center p-8 text-gray-600">
+        <p>This infographic is based on the "Unit 7: Choosing Health Services" curriculum. Always consult a medical professional for personal health advice.</p>
+    </footer>
+
+    <script>
+        function wrapLabels(label, maxWidth = 16) {
+            if (typeof label !== 'string' || label.length <= maxWidth) {
+                return label;
+            }
+            const words = label.split(' ');
+            const lines = [];
+            let currentLine = '';
+            for (const word of words) {
+                if ((currentLine + ' ' + word).trim().length > maxWidth) {
+                    if (currentLine.length > 0) {
+                        lines.push(currentLine.trim());
+                    }
+                    currentLine = word;
+                } else {
+                    currentLine = (currentLine + ' ' + word).trim();
+                }
+            }
+            if (currentLine) {
+                lines.push(currentLine.trim());
+            }
+            return lines.length > 0 ? lines : [label];
+        }
+
+        const chartColors = {
+            text: '#073B4C',
+            grid: '#DDDDDD',
+            transparentGrid: 'transparent',
+            accent1: '#FF6B6B',
+            accent2: '#FFD166',
+            accent3: '#06D6A0',
+            accent4: '#118AB2'
+        };
+
+        const mandatoryTooltipPlugin = {
+            plugins: {
+                legend: {
+                    labels: {
+                        color: chartColors.text,
+                        font: {
+                            family: "'Times New Roman', Times, serif"
+                        }
+                    }
+                },
+                tooltip: {
+                    bodyFont: {
+                        family: "'Times New Roman', Times, serif"
+                    },
+                    titleFont: {
+                        family: "'Times New Roman', Times, serif"
+                    },
+                    callbacks: {
+                        title: function(tooltipItems) {
+                            const item = tooltipItems[0];
+                            let label = item.chart.data.labels[item.dataIndex];
+                            if (Array.isArray(label)) {
+                                return label.join(' ');
+                            } else {
+                                return label;
+                            }
+                        }
+                    }
+                }
+            },
+            scales: {
+                y: {
+                    ticks: { 
+                        color: chartColors.text,
+                        font: {
+                            family: "'Times New Roman', Times, serif"
+                        }
+                    },
+                    grid: { color: chartColors.transparentGrid }
+                },
+                x: {
+                    ticks: { 
+                        color: chartColors.text,
+                        font: {
+                            family: "'Times New Roman', Times, serif"
+                        }
+                    },
+                    grid: { color: chartColors.grid }
+                }
+            }
+        };
+
+        window.onload = function() {
+            // Set global font default for Chart.js
+            Chart.defaults.font.family = "'Times New Roman', Times, serif";
+
+            const ctx = document.getElementById('hospitalCapacityChart').getContext('2d');
+            if (ctx) {
+                new Chart(ctx, {
+                    type: 'bar',
+                    data: {
+                        labels: [
+                            wrapLabels('Community Hospital (District)'), 
+                            wrapLabels('General Hospital (Province)'), 
+                            wrapLabels('Center Hospital (Province)'), 
+                            wrapLabels('Maharaj Hospital (Province)')
+                        ],
+                        datasets: [{
+                            label: 'Maximum Bed Capacity',
+                            data: [150, 500, 600, 1000],
+                            backgroundColor: [chartColors.accent3, chartColors.accent2, chartColors.accent4, chartColors.accent1],
+                            borderWidth: 0
+                        }]
+                    },
+                    options: {
+                        ...mandatoryTooltipPlugin,
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        indexAxis: 'y',
+                        plugins: {
+                            ...mandatoryTooltipPlugin.plugins,
+                            legend: {
+                                display: false
+                            }
+                        }
+                    }
+                });
+            }
+        };
+    </script>
+
+</body>
+</html>
